@@ -1,0 +1,28 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="UchebkaAvalonia.OrderDetailsWindow"
+        Width="500" Height="300"
+        Title="Order Details">
+
+<Grid Margin="30">
+    <DataGrid Name="dgDetails"
+              AutoGenerateColumns="False"
+              CanUserReorderColumns="False"
+              CanUserResizeColumns="False"
+              CanUserSortColumns="False"
+              GridLinesVisibility="Horizontal"
+              RowHeight="48"
+              BorderThickness="0"
+              FontSize="14"
+              Foreground="#2D3748"
+              Background="Transparent">
+
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Item" Binding="{Binding ItemName}" Width="180"/>
+            <DataGridTextColumn Header="Price" Binding="{Binding Price, StringFormat='{}{0:C}'}" Width="110" IsReadOnly="True"/>
+            <DataGridTextColumn Header="Quantity" Binding="{Binding Quantity}" Width="100" IsReadOnly="True"/>
+            <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat='{}{0:C}'}" Width="110" IsReadOnly="True"/>
+        </DataGrid.Columns>
+    </DataGrid>
+</Grid>
+</Window>

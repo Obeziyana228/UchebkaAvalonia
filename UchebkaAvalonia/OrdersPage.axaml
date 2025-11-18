@@ -1,0 +1,37 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="UchebkaAvalonia.OrdersPage">
+<Grid Margin="30">
+    <DataGrid Name="dgOrders"
+              AutoGenerateColumns="False"
+              CanUserReorderColumns="False"
+              CanUserResizeColumns="False"
+              CanUserSortColumns="False"
+              GridLinesVisibility="Horizontal"
+              RowHeight="48"
+              BorderThickness="0"
+              FontSize="14"
+              Foreground="#2D3748"
+              Background="Transparent">
+
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Order ID" Binding="{Binding Id}" Width="120"/>
+
+            <DataGridTemplateColumn Header="Actions" Width="160">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <Button Content="View Details"
+                                Tag="{Binding}"
+                                Click="btnDetails_Click"
+                                Background="Transparent"
+                                Foreground="#3182CE"
+                                BorderThickness="0"
+                                Padding="12,6"
+                                HorizontalAlignment="Left"/>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+        </DataGrid.Columns>
+    </DataGrid>
+</Grid>
+</UserControl>

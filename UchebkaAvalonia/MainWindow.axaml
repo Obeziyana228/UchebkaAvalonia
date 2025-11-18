@@ -1,0 +1,38 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="UchebkaAvalonia.MainWindow"
+        Title="UchebkaAvalonia">
+<Grid Background="#F8FAFC">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="100"/>
+        <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <!-- Обёртка для стилизации панели -->
+    <Border Grid.Row="0"
+            Background="#FFFFFF"
+            BorderBrush="#E2E8F0"
+            BorderThickness="0,0,0,1"
+            Padding="0,0,0,20"
+            VerticalAlignment="Bottom">
+        
+        <StackPanel Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    Spacing="60">
+            <Button Name="btnItems" Content="Items" Click="btnItems_Click"
+                    Background="Transparent" Foreground="#475569" FontSize="16" Padding="12,8"/>
+            <Button Name="btnUsers" Content="Users" Click="btnUsers_Click"
+                    Background="Transparent" Foreground="#475569" FontSize="16" Padding="12,8"/>
+            <Button Name="btnBasket" Content="Basket" Click="btnBasket_Click"
+                    Background="Transparent" Foreground="#475569" FontSize="16" Padding="12,8"/>
+            <Button Name="btnOrders" Content="Orders" Click="btnOrders_Click"
+                    Background="Transparent" Foreground="#475569" FontSize="16" Padding="12,8"/>
+        </StackPanel>
+    </Border>
+
+    <ContentControl Name="mainControl" Grid.Row="1"/>
+</Grid>
+</Window>

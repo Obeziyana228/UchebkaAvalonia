@@ -1,0 +1,80 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="UchebkaAvalonia.BasketPage">
+<Grid Margin="30">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+
+    <!-- Корзина -->
+    <DataGrid x:Name="dgBasket"
+              AutoGenerateColumns="False"
+              CanUserReorderColumns="False"
+              CanUserResizeColumns="False"
+              CanUserSortColumns="False"
+              GridLinesVisibility="Horizontal"
+              RowHeight="52"
+              BorderThickness="0"
+              Background="Transparent"
+              FontSize="14"
+              Foreground="#2D3748">
+
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="Item" Binding="{Binding Name}" Width="220"/>
+            <DataGridTextColumn Header="Price" Binding="{Binding Price, StringFormat='{}{0:C}'}" Width="110" IsReadOnly="True"/>
+            <DataGridTextColumn Header="Total" Binding="{Binding Total, StringFormat='{}{0:C}'}" Width="110" IsReadOnly="True"/>
+
+            <DataGridTemplateColumn Header="Qty" Width="150">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                            <Button Content="−" 
+                                    Tag="{Binding}" 
+                                    Click="Decrement_Click"
+                                    Background="Transparent"
+                                    Foreground="#4A5569"
+                                    MinWidth="36" MinHeight="36"
+                                    BorderThickness="0"
+                                    FontSize="16"/>
+                            <TextBlock Text="{Binding Quantity}" 
+                                       VerticalAlignment="Center" 
+                                       FontSize="14" 
+                                       MinWidth="30" 
+                                       TextAlignment="Center"
+                                       Margin="0,0,0,0"/>
+                            <Button Content="+" 
+                                    Tag="{Binding}" 
+                                    Click="Increment_Click"
+                                    Background="Transparent"
+                                    Foreground="#4A5569"
+                                    MinWidth="36" MinHeight="36"
+                                    BorderThickness="0"
+                                    FontSize="16"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+        </DataGrid.Columns>
+    </DataGrid>
+
+    <!-- Кнопка Checkout -->
+    <Button x:Name="btnCheckout"
+            Content="Proceed to Checkout"
+            Click="btnCheckout_Click"
+            Grid.Row="1"
+            HorizontalAlignment="Right"
+            MinWidth="170"
+            Height="44"
+            Margin="0,20,0,0"
+            Background="#3182CE"
+            Foreground="White"
+            FontSize="14"
+            FontWeight="SemiBold"
+            BorderThickness="0"
+            Padding="20,0"/>
+</Grid>
+</UserControl>

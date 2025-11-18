@@ -1,0 +1,71 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="UchebkaAvalonia.UsersPage">
+<Grid Margin="30">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+    </Grid.RowDefinitions>
+
+    <!-- Кнопка добавления -->
+    <Button Content="+ Add User"
+            Name="addUser"
+            Click="addUser_Click"
+            HorizontalAlignment="Left"
+            MinWidth="130"
+            Height="40"
+            Margin="0,0,0,16"
+            Background="#38A169"
+            Foreground="White"
+            FontSize="14"
+            FontWeight="SemiBold"
+            BorderThickness="0"
+            Padding="16,0"/>
+
+    <!-- Таблица пользователей -->
+    <DataGrid Name="dgUsers"
+              Grid.Row="1"
+              AutoGenerateColumns="False"
+              CanUserReorderColumns="False"
+              CanUserResizeColumns="False"
+              CanUserSortColumns="False"
+              GridLinesVisibility="Horizontal"
+              RowHeight="50"
+              BorderThickness="0"
+              FontSize="14"
+              Foreground="#2D3748"
+              Background="Transparent">
+
+        <DataGrid.Columns>
+            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="70"/>
+            <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="200"/>
+
+            <DataGridTemplateColumn Header="Actions" Width="180">
+                <DataGridTemplateColumn.CellTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <Button Content="Edit"
+                                    Tag="{Binding}"
+                                    Click="btnEditUser_Click"
+                                    Background="Transparent"
+                                    Foreground="#3182CE"
+                                    BorderThickness="0"
+                                    Padding="10,6"/>
+                            <Button Content="Delete"
+                                    Tag="{Binding}"
+                                    Click="btnDeleteUser_Click"
+                                    Background="Transparent"
+                                    Foreground="#E53E3E"
+                                    BorderThickness="0"
+                                    Padding="10,6"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </DataGridTemplateColumn.CellTemplate>
+            </DataGridTemplateColumn>
+        </DataGrid.Columns>
+    </DataGrid>
+</Grid>
+</UserControl>
